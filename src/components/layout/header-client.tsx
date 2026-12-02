@@ -30,11 +30,17 @@ type SocialLinks = Record<(typeof socialChannels)[number]["key"], string | null>
 export function HeaderClient({
   socialLinks,
   mobileCtas,
+  logoDecoration,
+  decoration,
 }: {
   /** Endereços oficiais; canais sem endereço (`null`) não aparecem. */
   socialLinks: SocialLinks;
   /** Botões dos canais no menu mobile. */
   mobileCtas: React.ReactNode;
+  /** Enfeite opcional sobre o logo (ex.: decoração sazonal); posicionado em relação a ele. */
+  logoDecoration?: React.ReactNode;
+  /** Enfeite opcional preso à base do cabeçalho (ex.: decoração sazonal). */
+  decoration?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -78,8 +84,9 @@ export function HeaderClient({
     >
       <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-22 lg:px-10">
         {/* Assinatura: Padok Peças | MotorDiesel */}
-        <Link href="/" aria-label="MotorDiesel — início" className="shrink-0">
+        <Link href="/" aria-label="MotorDiesel — início" className="relative shrink-0">
           <PadokMotorDieselLogo preload className="w-60 sm:w-80 lg:w-96" />
+          {logoDecoration}
         </Link>
 
         <nav aria-label="Principal" className="hidden xl:block">
@@ -137,6 +144,7 @@ export function HeaderClient({
       </div>
       {/* Faixa tricolor da marca na base do cabeçalho */}
       <BrandStripe className="absolute inset-x-0 -bottom-px h-1.5" />
+      {decoration}
 
       <div
         id="menu-mobile"

@@ -1,3 +1,4 @@
+import { ChristmasHeroScene, ChristmasSectionGarland } from "@/components/christmas";
 import { SiteShell } from "@/components/layout/site-shell";
 import { FeaturedProducts } from "@/components/sections/featured-products";
 import { Hero } from "@/components/sections/hero";
@@ -10,7 +11,8 @@ import { Trust } from "@/components/sections/trust";
 export default function Home() {
   return (
     <SiteShell>
-      <Hero />
+      <Hero decoration={<ChristmasHeroScene />} />
+      <ChristmasSectionGarland />
       <FeaturedProducts />
       <Segments />
       <Trust />

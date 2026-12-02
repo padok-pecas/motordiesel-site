@@ -1,0 +1,89 @@
+/*
+ * Animações da decoração de Natal. Todas leves (opacidade e transform) e só para quem não pediu
+ * movimento reduzido; com `prefers-reduced-motion: reduce` a decoração fica parada e sem neve.
+ */
+
+.snowLayer {
+  /* Unidades `cqh` nos flocos: caem a altura exata do hero, qualquer que seja ela. */
+  container-type: size;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.75);
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.6);
+  transform: translate3d(0, -12px, 0);
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), calc(100cqh + 12px), 0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes star {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.starLayer {
+  /* Centro da estrela no viewBox da árvore (150, 36 de 300 × 430). */
+  transform-origin: 50% 8.4%;
+}
+
+.sway {
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flake {
+    animation: fall var(--duration, 14s) linear var(--delay, 0s) infinite;
+  }
+  .twinkle {
+    animation: twinkle 2.6s ease-in-out var(--delay, 0s) infinite;
+  }
+  .starLayer {
+    animation: star 3s ease-in-out infinite;
+  }
+  .sway {
+    animation: sway 5s ease-in-out var(--delay, 0s) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowLayer {
+    display: none;
+  }
+}

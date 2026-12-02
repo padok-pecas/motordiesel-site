@@ -3,7 +3,8 @@ import { Container } from "@/components/ui/container";
 import { StoreGlowButton } from "@/components/ui/store-glow-button";
 import { cn } from "@/lib/cn";
 
-export function Hero() {
+/** `decoration`: camada decorativa opcional sobre o vídeo (ex.: decoração sazonal). */
+export function Hero({ decoration }: { decoration?: React.ReactNode }) {
   return (
     <section
       id="inicio"
@@ -45,6 +46,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_45%_at_50%_100%,rgba(219,29,33,0.22),transparent_70%)]"
         aria-hidden
       />
+      {decoration}
 
       <Container className="flex flex-col items-center py-16 text-center sm:py-20">
         {/* Duas frases lado a lado (empilhadas no celular), separadas por um filete, e a

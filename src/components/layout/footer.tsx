@@ -8,6 +8,7 @@ import {
   WhatsAppIcon,
   YouTubeIcon,
 } from "@/components/ui/brand-icons";
+import { ChristmasFooterMessage, ChristmasLogoHats } from "@/components/christmas";
 import { BrandStripe } from "@/components/ui/brand-stripe";
 import { Container } from "@/components/ui/container";
 import { PadokMotorDieselStackedLogo } from "@/components/ui/logo";
@@ -109,7 +110,10 @@ export function Footer() {
 
       <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_1.1fr_1fr] lg:gap-8 lg:py-14">
         <div>
-          <PadokMotorDieselStackedLogo className="w-52 max-w-full sm:w-60" />
+          <div className="relative w-fit">
+            <PadokMotorDieselStackedLogo className="w-52 max-w-full sm:w-60" />
+            <ChristmasLogoHats variant="footer" />
+          </div>
         </div>
 
         <nav aria-label="Rodapé">
@@ -193,6 +197,8 @@ export function Footer() {
           )}
         </div>
       </Container>
+
+      <ChristmasFooterMessage />
 
       <div className="border-t border-white/10">
         <Container
